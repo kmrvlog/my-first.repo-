@@ -177,7 +177,7 @@ export const batch12: BlogArticle[] = [
 <li>A closer that no longer closes the door at all</li>
 <li>Cracks in the closer body</li>
 </ul>
-<p>An oil leak is the most common sign. Once fluid is lost, the closer cannot control the door.</p>
+<p>An oil leak is the most common sign. Once fluid is lost, the closer cannot control the door, and it will only get worse with time.</p>
 
 <h2>Types of Door Closers</h2>
 <p>Several styles are common in commercial buildings. Surface-mounted closers are the most familiar, with the body on the door or frame. Concealed closers hide in the frame or floor for a cleaner look. Overhead concealed closers are common on aluminum storefronts. Floor closers support heavy glass doors. Each type needs slightly different adjustment.</p>
@@ -252,7 +252,7 @@ export const batch12: BlogArticle[] = [
 
 <h2>Choose the Right Door</h2>
 <p>The door itself matters. Hollow-core doors are light and easy to break through. They belong inside the house, not on exterior entrances. Solid wood, solid-core and metal doors resist force much better. Fiberglass doors with solid cores are another strong option.</p>
-<p>If your exterior door is hollow, door reinforcement can only do so much. Replacing it with a solid door gives you a much stronger foundation.</p>
+<p>If your exterior door is hollow, door reinforcement can only do so much. Replacing it with a solid door gives you a much stronger foundation. When you choose a new door, also ask about a pre-reinforced frame, which some manufacturers now offer as an option.</p>
 
 <h2>Strong Deadbolts Complete the Picture</h2>
 <p>Reinforcement and good locks work together. Choose a Grade 1 or Grade 2 deadbolt with a full one-inch bolt. A longer bolt reaches deeper into the frame. Anti-pick and anti-bump features add extra protection. However, remember that without door reinforcement, even the best lock can fail when the frame splits.</p>
