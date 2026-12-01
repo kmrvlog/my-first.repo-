@@ -39,6 +39,8 @@ Until WordPress has content, the site shows the demo content in `src/config/fall
 
 Deploy to Vercel (or any Node host) with `npm run build && npm start`. Set the same environment variables there.
 
+**Hosting on Hostinger?** See [DEPLOY-HOSTINGER.md](DEPLOY-HOSTINGER.md).
+
 ## Local SEO features included
 | Feature | Where |
 |---|---|
