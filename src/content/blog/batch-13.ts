@@ -273,7 +273,7 @@ export const batch13: BlogArticle[] = [
 <p>Working through this list in an afternoon greatly improves the security of your garage and home.</p>
 
 <h2>Organize and Protect What Is Inside</h2>
-<p>Lock valuable tools in cabinets or chests, and secure bikes to wall anchors. Record serial numbers of expensive equipment. If something is stolen, this information helps police and supports insurance claims.</p>
+<p>Lock valuable tools in sturdy cabinets or chests, and secure bikes to wall anchors. Record serial numbers of expensive equipment. If something is stolen, this information helps police and supports insurance claims.</p>
 
 <h2>Winter and Garage Doors</h2>
 <p>Cold Colorado weather can make garage doors stick or reverse unexpectedly. Ice may form under the door, stopping it from sealing. Keep the area under the door clear, and lubricate rollers and hinges before winter. A door that does not close fully is a security risk.</p>
