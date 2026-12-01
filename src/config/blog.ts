@@ -11,6 +11,6 @@ export const blogConfig = {
   launchDate: "2026-12-01",
   initialBatch: 10,
   postsPerWeek: 2,
-  publishAllNow: false,
+  publishAllNow: true,
   postsPerPage: 12,
 };

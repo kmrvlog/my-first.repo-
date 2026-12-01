@@ -97,7 +97,7 @@ Inconsistent details (old numbers, "St" vs "Street") weaken rankings.
 Controlled in `src/config/blog.ts`:
 - `initialBatch: 10`: articles live on launch day
 - `postsPerWeek: 2`: new articles appear automatically (no redeploy needed)
-- `publishAllNow: true`: publishes every article immediately (not recommended for a brand-new domain)
+- `publishAllNow: true`: publishes every article immediately (currently ON, so all 50 are live)
 
 ## 8. Monthly checklist
 - [ ] Check Search Console → Performance and Pages

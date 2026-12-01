@@ -49,11 +49,8 @@ function toPost(a: BlogArticle, date: Date): Post {
 
 /** All built-in articles with their scheduled dates (published or not). */
 export function getScheduledArticles(): Post[] {
-  const now = Date.now();
-  return articles.map((a, i) => {
-    const d = scheduledDate(i);
-    return toPost(a, blogConfig.publishAllNow && d.getTime() > now ? new Date(Math.min(now, d.getTime())) : d);
-  });
+  // publishAllNow: every article uses the fixed launch date, so dates stay stable between rebuilds.
+  return articles.map((a, i) => toPost(a, blogConfig.publishAllNow ? scheduledDate(0) : scheduledDate(i)));
 }
 
 /** Published posts, newest first: built-in articles whose date has passed + WordPress posts. */
