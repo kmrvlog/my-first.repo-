@@ -108,6 +108,33 @@ export function locksmithSchema(services: Service[], locations: Location[]) {
       name: l.region ? `${l.title}, ${l.region}` : l.title,
       url: absoluteUrl(`/locations/${l.slug}`),
     })),
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: siteConfig.phoneE164,
+      contactType: "customer service",
+      areaServed: "US-CO",
+      availableLanguage: ["English"],
+      ...(siteConfig.is24x7 ? { hoursAvailable: openingHoursSpecification() } : {}),
+    },
+    // Service radius around the shop (miles → meters) – helps Google understand the service area.
+    serviceArea: {
+      "@type": "GeoCircle",
+      geoMidpoint: { "@type": "GeoCoordinates", latitude: siteConfig.geo.lat, longitude: siteConfig.geo.lng },
+      geoRadius: 40000,
+    },
+    knowsAbout: [
+      "Emergency lockouts",
+      "Lock rekeying",
+      "Lock replacement",
+      "Smart lock installation",
+      "Master key systems",
+      "Access control",
+      "Panic bars and exit devices",
+      "Car key replacement",
+      "Transponder key programming",
+      "Key fob programming",
+    ],
+    currenciesAccepted: "USD",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Locksmith Services",
@@ -193,13 +220,20 @@ export function articleSchema(post: Post) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
+    "@id": absoluteUrl(`/blog/${post.slug}#article`),
+    headline: post.title.slice(0, 110),
     description: post.excerpt,
     datePublished: post.date,
     dateModified: post.modified,
-    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-    author: post.author ? { "@type": "Person", name: post.author } : { "@id": BUSINESS_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(`/blog/${post.slug}`) },
+    author: post.author
+      ? { "@type": "Person", name: post.author }
+      : { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
     publisher: { "@id": BUSINESS_ID },
-    ...(post.image ? { image: post.image.url } : {}),
+    image: post.image ? (/^https?:\/\//.test(post.image.url) ? post.image.url : absoluteUrl(post.image.url)) : absoluteUrl(siteConfig.ogImage),
+    articleSection: post.categories[0],
+    ...(post.focusKeyphrase ? { keywords: post.focusKeyphrase } : {}),
+    inLanguage: siteConfig.language,
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
   };
 }

@@ -61,6 +61,9 @@ export type Post = {
   image?: { url: string; alt: string; width?: number; height?: number };
   categories: string[];
   seo: SeoData;
+  focusKeyphrase?: string;
+  faqs?: FAQ[];
+  readingMinutes?: number;
 };
 
 export type Page = {

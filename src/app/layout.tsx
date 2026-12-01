@@ -20,8 +20,11 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   formatDetection: { telephone: true, address: true },
-  // Add your Google Search Console / Bing verification codes here:
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  // Search Console / Bing Webmaster verification (set in src/config/site.ts or env vars)
+  verification: {
+    ...(siteConfig.googleSiteVerification ? { google: siteConfig.googleSiteVerification } : {}),
+    ...(siteConfig.bingSiteVerification ? { other: { "msvalidate.01": siteConfig.bingSiteVerification } } : {}),
+  },
   other: {
     "geo.region": `${siteConfig.address.country}-${siteConfig.address.region}`,
     "geo.placename": siteConfig.address.city,

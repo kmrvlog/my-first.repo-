@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { fallbackTestimonials, homeFaqs } from "@/config/fallback-content";
 import { getLocations, getServices } from "@/lib/wordpress";
+import { getPublishedPosts } from "@/lib/blog";
 import { buildMetadata } from "@/lib/seo";
 import { PhoneLink, PhoneIcon } from "@/components/PhoneLink";
 import { TrustBar } from "@/components/TrustBar";
@@ -17,6 +18,9 @@ import { CtaBanner } from "@/components/CtaBanner";
  * Meta description: 150 chars, includes the keyphrase + Thornton
  * H1:               "Denver Lock and Key Solutions"
  */
+// Re-check hourly so newly scheduled blog posts appear on the home page.
+export const revalidate = 3600;
+
 export const metadata = buildMetadata({
   title: siteConfig.homeTitle,
   description:
@@ -43,7 +47,8 @@ const cardCopy: Record<string, { heading: string; text: string }> = {
 };
 
 export default async function HomePage() {
-  const [services, locations] = await Promise.all([getServices(), getLocations()]);
+  const [services, locations, allPosts] = await Promise.all([getServices(), getLocations(), getPublishedPosts()]);
+  const posts = allPosts.slice(0, 3);
   const cards = CARD_SLUGS.map((slug) => services.find((s) => s.slug === slug)).filter((s): s is NonNullable<typeof s> => Boolean(s));
   const cardList = cards.length ? cards : services.slice(0, 3);
 
@@ -406,6 +411,28 @@ export default async function HomePage() {
           <div className="container-page">
             <h2 className="section-title">What Our Customers Say</h2>
             <div className="mt-8"><Testimonials items={fallbackTestimonials} /></div>
+          </div>
+        </section>
+      )}
+
+      {posts.length > 0 && (
+        <section className="bg-white py-16">
+          <div className="container-page">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="section-title">Latest Security Tips from Our Locksmiths</h2>
+              <Link href="/blog" className="font-semibold text-brand-700 hover:underline">View all articles →</Link>
+            </div>
+            <ul className="mt-8 grid gap-5 md:grid-cols-3">
+              {posts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className="card block h-full">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">{p.categories[0]}</p>
+                    <h3 className="mt-2 font-semibold text-slate-900">{p.title}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm text-slate-600">{p.excerpt}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

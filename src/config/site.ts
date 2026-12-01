@@ -15,8 +15,11 @@ export const siteConfig = {
   tagline: "Denver Locksmith Expert — Open 24/7",
   description:
     "Lock and Key Solutions is a 24/7 Denver locksmith based in Thornton, CO. Lockouts, lock changes, rekeying, commercial locks and car keys across the Denver metro.",
-  // Accepts "lockandkeysolution24.com" or "https://lockandkeysolution24.com"
-  url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000",
+  // Accepts "lockandkeysolution24.com" or "https://lockandkeysolution24.com".
+  // Falls back to the live domain in production so canonicals/sitemap are never "localhost".
+  url:
+    normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) ??
+    (process.env.NODE_ENV === "production" ? "https://lockandkeysolution24.com" : "http://localhost:3000"),
   locale: "en_US",
   language: "en",
 
@@ -68,6 +71,14 @@ export const siteConfig = {
     x: "",
   },
 
+  /**
+   * Search engine verification codes (only the code, not the whole <meta> tag).
+   * Google Search Console → Add property → URL prefix → "HTML tag" method.
+   * You can also set GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION in Hostinger instead.
+   */
+  googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION || "",
+  bingSiteVerification: process.env.BING_SITE_VERIFICATION || "",
+
   logo: "/logo.svg",
   ogImage: "/og-image.png",
 
@@ -80,6 +91,7 @@ export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/locations", label: "Areas We Serve" },
   { href: "/booking", label: "Book Online" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
