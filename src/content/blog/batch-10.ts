@@ -135,7 +135,7 @@ export const batch10: BlogArticle[] = [
 <p>Cloning is often quicker and can be done without the car's computer. Programming is needed on some vehicles and allows lost keys to be removed later. A locksmith chooses the best method for your vehicle.</p>
 
 <h2>What You Need</h2>
-<p>To make a spare, bring your existing key, your ID and your vehicle registration. For some vehicles, the locksmith also needs access to the car to program the new key. Therefore, mobile locksmiths often come to your home or workplace for this job.</p>
+<p>To make a spare, bring your existing key, your ID and your vehicle registration. If you have more than one working key, bring them all. For some vehicles, the locksmith also needs access to the car to program the new key. Therefore, mobile locksmiths often come to your home or workplace for this job.</p>
 
 <h2>Locksmith vs. Dealership</h2>
 <p>Both a locksmith and a dealer can make a spare car key. Dealers usually require an appointment and may need to order the key. Pricing is often higher. A mobile locksmith, on the other hand, often has common keys in stock and can make your spare at your location, sometimes in under an hour.</p>
@@ -257,7 +257,7 @@ export const batch10: BlogArticle[] = [
 <p>If you are locked out, call your property manager first if it is during office hours. Many have spare keys. After hours, you may need a locksmith. Have ID or proof of residence ready, because a responsible locksmith will ask for it before opening the door.</p>
 
 <h2>Renters Insurance</h2>
-<p>Renters insurance is affordable and covers theft, fire and other damage to your belongings. Your landlord's insurance usually covers the building, not your possessions. Keep an inventory of valuable items with photos and serial numbers, so claims are easier.</p>
+<p>Renters insurance is usually affordable and covers theft, fire and other damage to your belongings, even outside your apartment in many cases. Your landlord's insurance usually covers the building, not your possessions. Keep an inventory of valuable items with photos and serial numbers, so claims are easier.</p>
 
 <h2>Daily Habits That Help</h2>
 <ul>
