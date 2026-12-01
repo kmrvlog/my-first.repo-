@@ -12,8 +12,9 @@ export async function Footer() {
         <div>
           <p className="text-lg font-bold text-white">{siteConfig.name}</p>
           <address className="mt-3 not-italic leading-relaxed">
-            {a.street}<br />
+            {a.street && <>{a.street}<br /></>}
             {a.city}, {a.region} {a.postalCode}<br />
+            Serving {siteConfig.primaryMarket} &amp; the metro area<br />
             <a href={`tel:${siteConfig.phoneE164}`} className="font-semibold text-white hover:underline">{siteConfig.phone}</a><br />
             <a href={`mailto:${siteConfig.email}`} className="hover:underline">{siteConfig.email}</a>
           </address>
@@ -23,7 +24,9 @@ export async function Footer() {
               : siteConfig.openingHours.map((h) => `${h.days[0].slice(0, 3)}${h.days.length > 1 ? `–${h.days.at(-1)!.slice(0, 3)}` : ""} ${h.opens}–${h.closes}`).join(" · ")}
           </p>
           {siteConfig.licenseNumber && <p className="mt-1 text-sm">License #{siteConfig.licenseNumber}</p>}
-          <a href={siteConfig.googleBusinessUrl} className="mt-3 inline-block text-sm text-white underline" rel="noopener" target="_blank">Find us on Google Maps</a>
+          {siteConfig.googleBusinessUrl && (
+            <a href={siteConfig.googleBusinessUrl} className="mt-3 inline-block text-sm text-white underline" rel="noopener" target="_blank">Find us on Google Maps</a>
+          )}
         </div>
 
         <div>

@@ -59,15 +59,30 @@ export default async function LocationServicePage({ params }: Props) {
         <article>
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">{service.title} in {place}</h1>
           <p className="mt-4 text-lg text-slate-600">
-            Looking for {service.title.toLowerCase()} in {location.title}? {siteConfig.name} is a local, licensed locksmith
-            {location.responseTime ? ` with a typical response time of ${location.responseTime} in ${location.title}` : ""}.
+            Looking for a {service.title.toLowerCase()} in {location.title}? {siteConfig.name} is a local locksmith based in {siteConfig.address.city}
+            {location.responseTime ? `, with a typical response time of ${location.responseTime} in ${location.title}` : ""}.
             {location.neighborhoods.length > 0 && ` We cover ${location.neighborhoods.join(", ")} and the rest of ${location.title}.`}
           </p>
-          <Prose html={service.content} className="mt-8" />
+          <Prose html={location.content} className="mt-8" />
+          {service.highlights && service.highlights.length > 0 && (
+            <section className="mt-10">
+              <h2 className="section-title">{service.title} Services in {location.title}</h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {service.highlights.map((h) => (
+                  <li key={h} className="flex gap-2 text-slate-700"><span className="text-accent-600" aria-hidden="true">✔</span>{h}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <p className="mt-8 text-slate-600">
+            Want the full details? Read our complete guide to{" "}
+            <Link href={`/services/${service.slug}`} className="font-semibold text-brand-700 hover:underline">{service.title.toLowerCase()} services</Link>, or{" "}
+            <Link href="/booking" className="font-semibold text-brand-700 hover:underline">book online</Link>.
+          </p>
           {location.landmarks.length > 0 && (
             <p className="mt-6 text-slate-600">Whether you&apos;re near {location.landmarks.join(" or ")}, our mobile vans can reach you quickly.</p>
           )}
-          <FaqList faqs={service.faqs} title={`${service.title} in ${location.title} – FAQs`} />
+          <FaqList faqs={location.faqs} title={`${location.title} Locksmith FAQs`} />
         </article>
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
           <div className="card text-center">

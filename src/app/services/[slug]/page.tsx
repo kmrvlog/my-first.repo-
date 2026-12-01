@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site";
@@ -21,9 +20,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getService((await params).slug);
   if (!service) return {};
-  const { city, region } = siteConfig.address;
+  const city = siteConfig.primaryMarket;
   return buildMetadata({
-    title: `${service.title} in ${city}, ${region}`,
+    title: `${service.title} in ${city}, ${siteConfig.address.region}`,
     description: service.excerpt || `${service.title} in ${city}. Call ${siteConfig.phone} for a fast, upfront quote.`,
     path: `/services/${service.slug}`,
     image: service.image?.url,
@@ -35,7 +34,7 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const [service, services, locations] = await Promise.all([getService(slug), getServices(), getLocations()]);
   if (!service) notFound();
-  const { city } = siteConfig.address;
+  const city = siteConfig.primaryMarket;
 
   return (
     <>
@@ -44,15 +43,16 @@ export default async function ServicePage({ params }: Props) {
 
       <div className="container-page grid gap-10 pb-12 lg:grid-cols-[1fr_320px]">
         <article>
-          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">{service.title} in {city}</h1>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">{service.h1 ?? `${service.title} in ${city}`}</h1>
           <p className="mt-4 text-lg text-slate-600">{service.excerpt}</p>
           {service.image && (
-            <Image src={service.image.url} alt={service.image.alt} width={service.image.width || 1200} height={service.image.height || 630} className="mt-8 rounded-xl" priority sizes="(min-width: 1024px) 700px, 100vw" />
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={service.image.url} alt={service.image.alt} width={service.image.width || 1200} height={service.image.height || 630} className="mt-8 h-auto w-full rounded-xl" fetchPriority="high" />
           )}
           <Prose html={service.content} className="mt-8" />
 
           <section className="mt-12">
-            <h2 className="section-title">{service.title} near you</h2>
+            <h2 className="section-title">{service.title} Near You</h2>
             <p className="mt-2 text-slate-600">We provide {service.title.toLowerCase()} across these areas:</p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {locations.map((l) => (
@@ -73,7 +73,8 @@ export default async function ServicePage({ params }: Props) {
             <p className="font-semibold text-slate-900">Need help right now?</p>
             {service.priceFrom && <p className="mt-1 text-sm text-slate-600">Prices from <strong>{service.priceFrom}</strong></p>}
             <PhoneLink className="btn-primary mt-4 w-full justify-center" />
-            <p className="mt-3 text-xs text-slate-500">Average arrival ~{siteConfig.averageResponseMinutes} minutes</p>
+            <Link href="/booking" className="mt-3 block rounded-lg border border-brand-700 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50">Book Online</Link>
+            <p className="mt-3 text-xs text-slate-500">Open 24 hours, 7 days a week</p>
           </div>
           <div className="card">
             <p className="font-semibold text-slate-900">Other services</p>

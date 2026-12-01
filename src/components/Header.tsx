@@ -7,7 +7,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="bg-brand-900 text-center text-sm text-white">
         <p className="px-4 py-1.5">
-          {siteConfig.is24x7 ? "Open 24/7 · " : ""}Average response {siteConfig.averageResponseMinutes} min · Licensed &amp; insured
+          {siteConfig.is24x7 ? "Open 24/7 · " : ""}Serving {siteConfig.primaryMarket}, {siteConfig.address.city} &amp; the metro area
         </p>
       </div>
       <div className="container-page flex h-16 items-center justify-between gap-4">
@@ -27,6 +27,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link href="/booking" className="hidden rounded-lg border border-brand-700 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50 md:inline-flex">Book Online</Link>
           <PhoneLink className="btn-primary hidden sm:inline-flex" />
           {/* Mobile menu – <details> needs no client-side JavaScript */}
           <details className="group relative lg:hidden">

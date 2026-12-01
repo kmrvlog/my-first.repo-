@@ -3,71 +3,75 @@
  *  BUSINESS DETAILS — EDIT THIS FILE FIRST
  * ─────────────────────────────────────────────────────────────
  * Your NAP (Name, Address, Phone) must match your Google Business
- * Profile EXACTLY (same spelling, same phone format, same suite no.).
+ * Profile EXACTLY (same spelling, same phone format).
  * Consistent NAP across the web is one of the strongest local SEO signals.
  *
- * Services and locations are normally managed in WordPress. The
- * `fallbackServices` / `fallbackLocations` below are only used when
- * WordPress is unreachable or has no content yet, so the site never breaks.
+ * ⚠️  The phone number below is a PLACEHOLDER (555 numbers are not real).
+ *     Replace `phone` and `phoneE164` with your real number before launch.
  */
 
 export const siteConfig = {
-  name: "KeyPoint Locksmiths",
-  legalName: "KeyPoint Locksmiths LLC",
-  tagline: "24/7 Emergency Locksmith — Fast, Licensed & Insured",
+  name: "Lock and Key Solutions",
+  legalName: "Lock and Key Solutions",
+  tagline: "Denver Locksmith Expert — Open 24/7",
   description:
-    "Trusted local locksmith offering 24/7 emergency lockouts, lock changes, rekeying, car key replacement and security upgrades. Fast response, upfront pricing.",
+    "Lock and Key Solutions is a 24/7 Denver locksmith based in Thornton, CO. Lockouts, lock changes, rekeying, commercial locks and car keys across the Denver metro.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   locale: "en_US",
   language: "en",
 
-  phone: "(555) 123-4567", // displayed
-  phoneE164: "+15551234567", // used in tel: links and schema
-  email: "help@keypointlocksmiths.com",
+  // Default <title> for the home page and the brand used in every page title
+  homeTitle: "Denver Locksmith Expert | Lock and Key Solutions",
+
+  phone: "(720) 555-0123", // ⚠️ PLACEHOLDER – shown on the site
+  phoneE164: "+17205550123", // ⚠️ PLACEHOLDER – used in tel: links and schema
+  email: "mdrakibahmed515@gmail.com",
+
+  /** Booking + contact form leads are emailed here (keep it lowercase). */
+  leadEmail: "mdrakibahmed515@gmail.com",
 
   address: {
-    street: "123 Main Street, Suite 4",
-    city: "Springfield",
-    region: "IL", // state / county
-    postalCode: "62701",
-    country: "US", // ISO 3166-1 alpha-2
+    // Leave `street` empty if you are a mobile / service-area business with no
+    // storefront (Google requires service-area businesses to hide the address).
+    street: "",
+    city: "Thornton",
+    region: "CO",
+    postalCode: "80229",
+    country: "US",
   },
-  geo: { lat: 39.7817, lng: -89.6501 },
+  geo: { lat: 39.868, lng: -104.9719 }, // Thornton, CO
 
-  // Google Maps embed URL for your Business Profile (Share → Embed a map → copy src)
-  mapEmbedUrl:
-    "https://www.google.com/maps?q=123+Main+Street+Springfield+IL+62701&output=embed",
-  // Link to your Google Business Profile (used in schema `hasMap` + "Find us" link)
-  googleBusinessUrl: "https://maps.google.com/?q=KeyPoint+Locksmiths+Springfield",
+  /** The main city you target in titles and headings. */
+  primaryMarket: "Denver",
 
-  // Opening hours. For a 24/7 business keep `is24x7: true`.
+  mapEmbedUrl: "https://www.google.com/maps?q=Thornton,+CO&z=11&output=embed",
+  // Paste your Google Business Profile link here once it is live (used in schema + footer).
+  googleBusinessUrl: "",
+
   is24x7: true,
   openingHours: [
-    // Used only when is24x7 is false. Days: Monday..Sunday, 24h times.
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
-    { days: ["Saturday"], opens: "09:00", closes: "14:00" },
   ],
 
   priceRange: "$$",
   paymentAccepted: ["Cash", "Credit Card", "Debit Card"],
-  foundingYear: 2012,
-  licenseNumber: "IL-LS-000000", // shown in footer – builds trust (remove if not applicable)
+  foundingYear: null as number | null, // e.g. 2015 – shows "X+ years" in the trust bar
+  licenseNumber: "", // Colorado has no statewide locksmith license; leave empty unless you have one
 
-  // Aggregate rating – only include REAL numbers that match your Google reviews.
-  // Set to null to omit (fake ratings can earn a Google manual penalty).
-  rating: { value: 4.9, count: 312 } as { value: number; count: number } | null,
+  // Only add REAL numbers that match your Google reviews. null = hidden.
+  rating: null as { value: number; count: number } | null,
 
   social: {
-    facebook: "https://www.facebook.com/your-page",
+    facebook: "",
     instagram: "",
-    yelp: "https://www.yelp.com/biz/your-business",
+    yelp: "",
     x: "",
   },
 
   logo: "/logo.svg",
   ogImage: "/og-image.png",
 
-  averageResponseMinutes: 20,
+  averageResponseMinutes: 30, // shown as "about 30 minutes" – set to what you can reliably achieve
 };
 
 export type SiteConfig = typeof siteConfig;
@@ -75,7 +79,8 @@ export type SiteConfig = typeof siteConfig;
 export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/locations", label: "Areas We Serve" },
-  { href: "/blog", label: "Tips & News" },
+  { href: "/booking", label: "Book Online" },
+  { href: "/blog", label: "Tips" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

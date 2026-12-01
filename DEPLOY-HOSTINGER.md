@@ -34,7 +34,13 @@ Hosting layout:
    WORDPRESS_URL=https://cms.yourdomain.com
    NEXT_PUBLIC_SITE_URL=https://www.yourdomain.com
    REVALIDATE_SECRET=the-same-password-as-in-wp-config
+   SMTP_HOST=smtp.hostinger.com
+   SMTP_PORT=465
+   SMTP_USER=bookings@yourdomain.com
+   SMTP_PASS=your-mailbox-password
    ```
+   The `SMTP_*` values send booking emails to **mdrakibahmed515@gmail.com**. First create the mailbox in hPanel → **Emails**.
+   Without SMTP, WordPress sends the email instead, which is more likely to land in spam.
 5. Attach your main domain (`yourdomain.com` + `www`) and enable SSL.
 
 Every push to `main` on GitHub triggers an automatic redeploy.

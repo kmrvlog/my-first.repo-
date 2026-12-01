@@ -16,7 +16,9 @@ type Props = { params: Promise<{ slug: string }> };
 const fallbackPages: Record<string, Page> = {
   about: {
     id: 0, slug: "about", title: `About ${siteConfig.name}`, seo: {},
-    content: `<p>${siteConfig.name} has been keeping homes, cars and businesses in ${siteConfig.address.city} secure since ${siteConfig.foundingYear}. We're a local, family-run team of licensed and insured locksmiths.</p>`,
+    content: `<p>${siteConfig.name} is a local locksmith company based in ${siteConfig.address.city}, Colorado. We help homeowners, businesses and drivers across ${siteConfig.primaryMarket} and the metro area, 24 hours a day.</p>
+<p>Our mobile technicians handle lockouts, lock changes, rekeying, smart locks, commercial security and car keys. We give clear prices before we start and honest advice about what your property really needs.</p>
+<p>Need help now? <a href="/booking">Book online</a> or call us any time.</p>`,
   },
   "privacy-policy": {
     id: 0, slug: "privacy-policy", title: "Privacy Policy", seo: {},

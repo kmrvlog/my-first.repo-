@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Automotive locksmith in Denver">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#0f1f4d"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<g opacity=".08" fill="#fff"><circle cx="1050" cy="90" r="220"/><circle cx="120" cy="560" r="180"/></g>
+<path d="M0 520 L120 470 L210 500 L330 420 L430 470 L560 380 L660 450 L780 390 L900 460 L1020 400 L1200 470 L1200 630 L0 630Z" fill="#fff" opacity=".12"/>
+<g transform="translate(600 350)"><path d="M-260 40 L-230 -40 Q-215 -80 -170 -90 L-90 -150 Q-60 -170 -20 -170 L120 -170 Q160 -170 190 -140 L240 -90 Q280 -80 280 -40 L280 40 Z" fill="#fff" opacity=".95"/>
+<path d="M-70 -95 L-30 -140 L60 -140 L60 -95 Z M90 -95 L90 -140 L140 -140 L185 -95 Z" fill="#d9e6ff"/>
+<circle cx="-150" cy="45" r="55" fill="#0f1f4d"/><circle cx="-150" cy="45" r="22" fill="#d9e6ff"/><circle cx="170" cy="45" r="55" fill="#0f1f4d"/><circle cx="170" cy="45" r="22" fill="#d9e6ff"/>
+<g transform="translate(-330 -170) rotate(-30)"><rect x="0" y="0" width="70" height="110" rx="20" fill="#f59e0b"/><rect x="25" y="105" width="20" height="90" fill="#f59e0b"/><rect x="45" y="150" width="22" height="12" fill="#f59e0b"/><rect x="45" y="175" width="16" height="12" fill="#f59e0b"/><circle cx="35" cy="35" r="10" fill="#0f1f4d"/></g></g>
+</svg>

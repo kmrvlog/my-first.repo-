@@ -8,11 +8,11 @@ export function CtaBanner({ heading, text }: { heading?: string; text?: string }
       <div className="container-page flex flex-col items-center gap-6 text-center">
         <h2 className="text-3xl font-bold">{heading ?? "Locked out? Help is minutes away."}</h2>
         <p className="max-w-2xl text-brand-100">
-          {text ?? `Call ${siteConfig.name} now for a fast, upfront quote. Average arrival time ${siteConfig.averageResponseMinutes} minutes.`}
+          {text ?? `Call ${siteConfig.name} now for a fast, upfront quote. We are open 24 hours a day, 7 days a week.`}
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <PhoneLink className="btn-primary text-lg" label={`Call ${siteConfig.phone}`} />
-          <Link href="/contact" className="btn-outline-light">Request a Callback</Link>
+          <Link href="/booking" className="btn-outline-light">Book Online</Link>
         </div>
       </div>
     </section>

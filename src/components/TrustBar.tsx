@@ -4,8 +4,10 @@ export function TrustBar() {
   const items = [
     { k: siteConfig.is24x7 ? "24/7" : "Same day", v: "Emergency service" },
     { k: `${siteConfig.averageResponseMinutes} min`, v: "Average response" },
-    { k: `${new Date().getFullYear() - siteConfig.foundingYear}+ yrs`, v: "Local experience" },
-    siteConfig.rating ? { k: `${siteConfig.rating.value}★`, v: `${siteConfig.rating.count}+ reviews` } : { k: "100%", v: "Licensed & insured" },
+    siteConfig.foundingYear
+      ? { k: `${new Date().getFullYear() - siteConfig.foundingYear}+ yrs`, v: "Local experience" }
+      : { k: "Mobile", v: "We come to you" },
+    siteConfig.rating ? { k: `${siteConfig.rating.value}★`, v: `${siteConfig.rating.count}+ reviews` } : { k: "Upfront", v: "Clear pricing" },
   ];
   return (
     <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">

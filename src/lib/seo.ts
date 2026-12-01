@@ -55,7 +55,7 @@ const BUSINESS_ID = `${siteConfig.url}/#business`;
 
 const postalAddress = {
   "@type": "PostalAddress",
-  streetAddress: siteConfig.address.street,
+  ...(siteConfig.address.street ? { streetAddress: siteConfig.address.street } : {}),
   addressLocality: siteConfig.address.city,
   addressRegion: siteConfig.address.region,
   postalCode: siteConfig.address.postalCode,
@@ -98,10 +98,10 @@ export function locksmithSchema(services: Service[], locations: Location[]) {
     image: absoluteUrl(siteConfig.ogImage),
     priceRange: siteConfig.priceRange,
     paymentAccepted: siteConfig.paymentAccepted.join(", "),
-    foundingDate: String(siteConfig.foundingYear),
+    ...(siteConfig.foundingYear ? { foundingDate: String(siteConfig.foundingYear) } : {}),
     address: postalAddress,
     geo: { "@type": "GeoCoordinates", latitude: siteConfig.geo.lat, longitude: siteConfig.geo.lng },
-    hasMap: siteConfig.googleBusinessUrl,
+    ...(siteConfig.googleBusinessUrl ? { hasMap: siteConfig.googleBusinessUrl } : {}),
     openingHoursSpecification: openingHoursSpecification(),
     areaServed: locations.map((l) => ({
       "@type": "City",
@@ -145,7 +145,10 @@ export function websiteSchema() {
 export function serviceSchema(service: Service, location?: Location) {
   const area = location
     ? { "@type": "City", name: location.region ? `${location.title}, ${location.region}` : location.title }
-    : { "@type": "City", name: `${siteConfig.address.city}, ${siteConfig.address.region}` };
+    : [
+        { "@type": "City", name: `${siteConfig.primaryMarket}, ${siteConfig.address.region}` },
+        { "@type": "City", name: `${siteConfig.address.city}, ${siteConfig.address.region}` },
+      ];
   return {
     "@context": "https://schema.org",
     "@type": "Service",

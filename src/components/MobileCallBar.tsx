@@ -9,8 +9,8 @@ export function MobileCallBar() {
       <a href={`tel:${siteConfig.phoneE164}`} className="flex items-center justify-center gap-2 bg-accent-500 py-3.5 font-semibold text-white">
         <PhoneIcon className="h-5 w-5" /> Call Now
       </a>
-      <Link href="/contact" className="flex items-center justify-center py-3.5 font-semibold text-brand-900">
-        Get a Quote
+      <Link href="/booking" className="flex items-center justify-center py-3.5 font-semibold text-brand-900">
+        Book Online
       </Link>
     </div>
   );

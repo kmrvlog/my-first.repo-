@@ -37,7 +37,7 @@ export function ContactForm({ services }: { services: string[] }) {
       </label>
       <label className="block">
         <span className="text-sm font-medium">Address / ZIP code</span>
-        <input name="location" autoComplete="postal-code" className="input" />
+        <input name="address" autoComplete="street-address" className="input" />
       </label>
       <label className="block">
         <span className="text-sm font-medium">Message</span>

@@ -12,7 +12,13 @@ export type Service = {
   id: number;
   slug: string;
   title: string;
+  /** Optional custom H1 (defaults to the title). */
+  h1?: string;
+  /** Yoast-style focus keyphrase – used for reference / internal QA only. */
+  focusKeyphrase?: string;
   excerpt: string; // plain text
+  /** Short bullet points used on "service in city" pages (avoids duplicating the full article). */
+  highlights?: string[];
   content: string; // HTML
   image?: { url: string; alt: string; width?: number; height?: number };
   priceFrom?: string;

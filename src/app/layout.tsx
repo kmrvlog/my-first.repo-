@@ -14,7 +14,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Locksmith in ${siteConfig.address.city}, ${siteConfig.address.region}`,
+    default: siteConfig.homeTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

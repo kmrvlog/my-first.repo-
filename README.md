@@ -54,7 +54,7 @@ Deploy to Vercel (or any Node host) with `npm run build && npm start`. Set the s
 | Click-to-call header, sticky mobile call bar, NAP in footer | components |
 | geo meta tags, semantic `<address>`, breadcrumbs, internal linking mesh | |
 | Static generation + ISR + instant webhook revalidation (fast Core Web Vitals) | |
-| Lead form → WordPress "Leads" + email to admin (honeypot spam protection) | `src/app/contact` |
+| Booking page `/booking` + contact form → email to mdrakibahmed515@gmail.com (SMTP) and WordPress "Leads" | `src/app/booking`, `src/lib/leads.ts` |
 
 ## Launch checklist
 - [ ] Replace all placeholder business details in `site.ts` (and `rating`: use real numbers or set it to `null`)

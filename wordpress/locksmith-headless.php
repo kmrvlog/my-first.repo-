@@ -11,6 +11,7 @@
  * Add these to wp-config.php:
  *   define( 'LOCKSMITH_FRONTEND_URL', 'https://www.example.com' );   // your Next.js site
  *   define( 'LOCKSMITH_REVALIDATE_SECRET', 'same-value-as-REVALIDATE_SECRET' );
+ *   define( 'LOCKSMITH_LEAD_EMAIL', 'mdrakibahmed515@gmail.com' );      // where bookings are emailed (optional)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -185,31 +186,38 @@ add_action( 'rest_api_init', function () {
 			return defined( 'LOCKSMITH_REVALIDATE_SECRET' ) && hash_equals( LOCKSMITH_REVALIDATE_SECRET, (string) $req->get_header( 'x-lead-secret' ) );
 		},
 		'callback'            => function ( WP_REST_Request $req ) {
-			$p    = $req->get_json_params();
-			$lead = array_map( 'sanitize_text_field', array(
-				'name'     => $p['name'] ?? '',
-				'phone'    => $p['phone'] ?? '',
-				'email'    => $p['email'] ?? '',
-				'service'  => $p['service'] ?? '',
-				'location' => $p['location'] ?? '',
-			) );
+			$p      = $req->get_json_params();
+			$fields = array( 'source', 'name', 'phone', 'email', 'service', 'urgency', 'date', 'time', 'address', 'zip' );
+			$lead   = array();
+			foreach ( $fields as $f ) {
+				$lead[ $f ] = sanitize_text_field( $p[ $f ] ?? '' );
+			}
 			$message = sanitize_textarea_field( $p['message'] ?? '' );
 			if ( ! $lead['name'] || ! $lead['phone'] ) {
 				return new WP_Error( 'invalid', 'Name and phone are required', array( 'status' => 400 ) );
 			}
 			$body = '';
 			foreach ( $lead as $k => $v ) {
-				$body .= ucfirst( $k ) . ': ' . $v . "\n";
+				if ( '' !== $v ) {
+					$body .= ucfirst( $k ) . ': ' . $v . "\n";
+				}
 			}
 			$body .= "\nMessage:\n" . $message;
+			$type  = 'booking' === $lead['source'] ? 'booking' : 'enquiry';
 
 			wp_insert_post( array(
 				'post_type'    => 'lead',
 				'post_status'  => 'private',
-				'post_title'   => $lead['name'] . ' – ' . $lead['service'] . ' – ' . $lead['phone'],
+				'post_title'   => ucfirst( $type ) . ': ' . $lead['name'] . ' – ' . $lead['service'] . ' – ' . $lead['phone'],
 				'post_content' => $body,
 			) );
-			wp_mail( get_option( 'admin_email' ), 'New locksmith lead: ' . $lead['name'], $body );
+
+			// Next.js already emailed the lead via SMTP? Then only store it.
+			if ( '1' !== (string) $req->get_header( 'x-lead-emailed' ) ) {
+				$to      = strtolower( defined( 'LOCKSMITH_LEAD_EMAIL' ) ? LOCKSMITH_LEAD_EMAIL : 'mdrakibahmed515@gmail.com' );
+				$headers = is_email( $lead['email'] ) ? array( 'Reply-To: ' . $lead['email'] ) : array();
+				wp_mail( $to, 'New ' . $type . ': ' . $lead['name'], $body, $headers );
+			}
 
 			return array( 'ok' => true );
 		},
