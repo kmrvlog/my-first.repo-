@@ -40,6 +40,8 @@ Deploy to Vercel (or any Node host) with `npm run build && npm start`. Set the s
 
 **Hosting on Hostinger?** See [DEPLOY-HOSTINGER.md](DEPLOY-HOSTINGER.md).
 
+**Google Search Console, Google Business Profile & ranking plan:** see [SEO-GOOGLE.md](SEO-GOOGLE.md).
+
 ## Local SEO features included
 | Feature | Where |
 |---|---|
@@ -49,6 +51,7 @@ Deploy to Vercel (or any Node host) with `npm run build && npm start`. Set the s
 | "Service in City" pages `/locations/[city]/[service]` | target searches like "car locksmith chatham" |
 | Unique titles, descriptions and canonicals, plus Open Graph and Twitter cards | `buildMetadata()` |
 | Yoast SEO overrides (title, description, noindex) | `src/lib/wordpress.ts` |
+| 50 built-in blog articles (~1,500 words each) published on a schedule | `src/content/blog`, `src/config/blog.ts` |
 | Auto `sitemap.xml` and `robots.txt` (preview deploys are blocked from indexing) | `src/app/sitemap.ts`, `robots.ts` |
 | Click-to-call header, sticky mobile call bar, NAP in footer | components |
 | geo meta tags, semantic `<address>`, breadcrumbs, internal linking mesh | |
