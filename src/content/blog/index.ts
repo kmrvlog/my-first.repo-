@@ -4,6 +4,7 @@ import { batch02 } from "./batch-02";
 import { batch03 } from "./batch-03";
 import { batch04 } from "./batch-04";
 import { batch05 } from "./batch-05";
+import { batch06 } from "./batch-06";
 
 /** Order matters: articles are published in this order (see src/config/blog.ts). */
-export const articles: BlogArticle[] = [...batch01, ...batch02, ...batch03, ...batch04, ...batch05];
+export const articles: BlogArticle[] = [...batch01, ...batch02, ...batch03, ...batch04, ...batch05, ...batch06];
