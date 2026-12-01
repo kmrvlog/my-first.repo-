@@ -51,11 +51,19 @@ export default async function LocationPage({ params }: Props) {
   // Six closest areas by straight-line distance (falls back to list order without coordinates)
   const dist = (l: typeof location) =>
     location.lat && location.lng && l.lat && l.lng ? Math.hypot(l.lat - location.lat, (l.lng - location.lng) * Math.cos((location.lat * Math.PI) / 180)) : 99;
+  const parent = location.parent ? locations.find((l) => l.slug === location.parent) : undefined;
+  const children = locations.filter((l) => l.parent === location.slug);
   const nearby = locations.filter((l) => l.slug !== location.slug).sort((a, b) => dist(a) - dist(b)).slice(0, 6);
 
   return (
     <>
-      <Breadcrumbs items={[{ name: "Areas We Serve", path: "/locations" }, { name: location.title, path: `/locations/${location.slug}` }]} />
+      <Breadcrumbs
+        items={[
+          { name: "Areas We Serve", path: "/locations" },
+          ...(parent ? [{ name: parent.title, path: `/locations/${parent.slug}` }] : []),
+          { name: location.title, path: `/locations/${location.slug}` },
+        ]}
+      />
 
       <section className="container-page pb-10">
         <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Locksmith in {place}</h1>
@@ -74,6 +82,21 @@ export default async function LocationPage({ params }: Props) {
       <div className="container-page grid gap-10 pb-12 lg:grid-cols-[1fr_320px]">
         <div>
           <Prose html={location.content} />
+
+          {children.length > 0 && (
+            <section className="mt-12">
+              <h2 className="section-title">{location.title} Neighborhoods We Serve</h2>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {children.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={`/locations/${c.slug}`} className="inline-block rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:border-brand-600 hover:text-brand-700">
+                      Locksmith {c.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="mt-12">
             <h2 className="section-title">Our Locksmith Services in {location.title}</h2>

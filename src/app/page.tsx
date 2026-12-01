@@ -266,7 +266,7 @@ export default async function HomePage() {
           </div>
           <div>
             <ul className="flex flex-wrap gap-3">
-              {locations.map((l) => (
+              {locations.filter((l) => !l.parent).map((l) => (
                 <li key={l.slug}>
                   <Link href={`/locations/${l.slug}`} className="inline-block rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:border-brand-600 hover:text-brand-700">
                     Locksmith {l.title}{l.region ? `, ${l.region}` : ""}
@@ -274,6 +274,17 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
+            {locations.some((l) => l.parent === "denver") && (
+              <p className="mt-4 text-sm text-slate-600">
+                <span className="font-semibold text-slate-800">Denver neighborhoods: </span>
+                {locations.filter((l) => l.parent === "denver").map((l, i, arr) => (
+                  <span key={l.slug}>
+                    <Link href={`/locations/${l.slug}`} className="text-brand-700 hover:underline">{l.title}</Link>
+                    {i < arr.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+              </p>
+            )}
             <iframe
               title="Map of the Lock and Key Solutions service area around Thornton and Denver"
               src={siteConfig.mapEmbedUrl}

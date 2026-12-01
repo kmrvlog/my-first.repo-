@@ -39,6 +39,6 @@ export const homeFaqs: FAQ[] = [
   },
   {
     question: "What areas do you serve?",
-    answer: "We serve Thornton, Denver, Northglenn, Westminster, Federal Heights, Commerce City, Brighton, Broomfield, Henderson, Arvada, Aurora, Lakewood, Wheat Ridge, Englewood, Erie, Lafayette, Louisville and Superior.",
+    answer: "We serve Thornton, Denver, Northglenn, Westminster, Federal Heights, Commerce City, Brighton, Broomfield, Henderson, Arvada, Aurora, Lakewood, Wheat Ridge, Golden, Englewood, Littleton, Centennial, Erie, Lafayette, Louisville, Superior, Frederick, Firestone and Dacono, plus Denver neighborhoods such as Highland, LoDo, Capitol Hill and Cherry Creek.",
   },
 ];

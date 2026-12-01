@@ -51,6 +51,7 @@ export default async function LocationServicePage({ params }: Props) {
       <Breadcrumbs
         items={[
           { name: "Areas We Serve", path: "/locations" },
+          ...(location.parent ? [{ name: "Denver", path: `/locations/${location.parent}` }] : []),
           { name: location.title, path: `/locations/${location.slug}` },
           { name: service.title, path: `/locations/${location.slug}/${service.slug}` },
         ]}

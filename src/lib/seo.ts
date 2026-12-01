@@ -104,7 +104,7 @@ export function locksmithSchema(services: Service[], locations: Location[]) {
     ...(siteConfig.googleBusinessUrl ? { hasMap: siteConfig.googleBusinessUrl } : {}),
     openingHoursSpecification: openingHoursSpecification(),
     areaServed: locations.map((l) => ({
-      "@type": "City",
+      "@type": l.parent ? "Place" : "City",
       name: l.region ? `${l.title}, ${l.region}` : l.title,
       url: absoluteUrl(`/locations/${l.slug}`),
     })),

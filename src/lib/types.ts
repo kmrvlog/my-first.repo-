@@ -34,6 +34,8 @@ export type Location = {
   slug: string;
   title: string; // City / neighbourhood name, e.g. "Chatham"
   region?: string; // e.g. "IL" or "Kent"
+  /** Slug of the parent area for neighborhood pages (e.g. "denver"). */
+  parent?: string;
   excerpt: string;
   content: string; // HTML — write UNIQUE copy per area!
   postcodes: string[]; // ZIP / post codes covered

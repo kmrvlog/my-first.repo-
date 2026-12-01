@@ -8,7 +8,7 @@ import type { FAQ, Location } from "@/lib/types";
  * Once you publish Locations in WordPress, those replace this list.
  */
 
-type LocInput = Omit<Location, "id" | "region" | "seo" | "faqs" | "neighborhoods" | "landmarks"> & {
+type LocInput = Omit<Location, "id" | "seo" | "faqs" | "neighborhoods" | "landmarks"> & {
   neighborhoods?: string[];
   landmarks?: string[];
   faqs?: FAQ[];
@@ -26,7 +26,10 @@ function loc(i: LocInput): Location {
     faqs: [],
     ...rest,
     id: nextId++,
-    seo: { title: seoTitle ?? `Locksmith ${i.title} CO | 24/7 Lock and Key Solutions`, description },
+    seo: {
+      title: seoTitle ?? (i.parent === "denver" ? `Locksmith ${i.title} Denver | Lock and Key Solutions` : `Locksmith ${i.title} CO | 24/7 Lock and Key Solutions`),
+      description,
+    },
   };
 }
 
@@ -367,5 +370,265 @@ export const locations: Location[] = [
     lng: -105.1686,
     faqs: [],
     description: "Locksmith in Superior, CO for new and rebuilt home rekeying, smart locks, business locks and car lockouts. Call Lock and Key Solutions 24/7.",
+  }),
+
+  // ─────────────────────────── Carbon Valley (north I-25) ───────────────────────────
+  loc({
+    slug: "frederick",
+    title: "Frederick",
+    excerpt: "Locksmith service in Frederick for new homes, local businesses and drivers along I-25.",
+    content: `<p>Frederick is one of the fastest-growing towns along the I-25 corridor north of Thornton. New neighborhoods appear every year, and many families are moving into brand-new homes. Therefore, rekeying after a move is one of our most common jobs here.</p>
+<p>Builders, sales agents and trades may all have had access to your home during construction. Rekeying every exterior lock takes about an hour, and it makes every old key useless. While we are there, we can also install a smart lock or keypad deadbolt and check that your strike plates use long screws.</p>
+<p>Frederick businesses call us for storefront locks, keypad entry for staff and door closer repairs. In addition, local contractors and tradespeople rely on us for spare van keys and secure locks on trailers and storage units.</p>
+<p>Locked out of your car or lost your only key fob? Our mobile van drives up I-25 to you, so you avoid the cost of towing your car to a dealer.</p>
+<p>As always, you get a clear price on the phone and an honest arrival time before we set off.</p>`,
+    postcodes: ["80530", "80504", "80516"],
+    responseTime: "30–45 minutes",
+    lat: 40.0994,
+    lng: -104.9372,
+    faqs: [
+      { question: "Do you travel to Frederick, CO?", answer: "Yes. Frederick is a straight drive up I-25 from our Thornton location, and we help residents, businesses and drivers there every week." },
+    ],
+    description: "Locksmith in Frederick, CO for new home rekeying, smart locks, business locks and car keys. Mobile 24/7 service from Lock and Key Solutions.",
+  }),
+  loc({
+    slug: "firestone",
+    title: "Firestone",
+    excerpt: "Locksmith help in Firestone for homeowners, businesses and drivers — rekeying, lockouts and car keys.",
+    content: `<p>Firestone is a growing community in Carbon Valley, just off I-25. Like its neighbors Frederick and Dacono, it has many newer homes and young families. Our mobile locksmiths drive up from Thornton to help with every kind of lock and key problem.</p>
+<p>Homeowners call us for lockouts, rekeying after a move and smart lock installation. Keypad deadbolts are especially popular with families, because nobody gets locked out after school or practice. We also secure garage entry doors, which are often overlooked.</p>
+<p>Firestone's shops, restaurants and offices along the main commercial corridors rely on us for storefront locks, rekeying when staff change and door closer adjustments. Because we understand that downtime costs money, we can work before you open or after you close.</p>
+<p>For drivers, we offer car lockout help, replacement keys and key fob programming at your location. Whether you are at home, at work or at a gas station near the highway, our van comes to you.</p>`,
+    postcodes: ["80504", "80520"],
+    responseTime: "30–45 minutes",
+    lat: 40.1125,
+    lng: -104.9367,
+    faqs: [
+      { question: "Can you secure the door between my garage and house?", answer: "Yes. We install a proper deadbolt and stronger strike plate on garage entry doors, which are a common weak spot in many homes." },
+    ],
+    description: "Firestone, CO locksmith for home lockouts, rekeying, keypad and smart locks, shop locks and car keys. Call Lock and Key Solutions 24/7.",
+  }),
+  loc({
+    slug: "dacono",
+    title: "Dacono",
+    excerpt: "Locksmith service in Dacono for homes, rental properties, businesses and vehicles.",
+    content: `<p>Dacono sits right beside I-25 in Carbon Valley, about a half-hour drive north of our Thornton location. It combines established neighborhoods with plenty of new construction, and our locksmiths help residents in both.</p>
+<p>In older homes, we repair and replace worn locks, adjust doors that no longer latch and upgrade weak deadbolts. In new homes, we rekey every exterior door after you move in, and we install smart locks and keypads for convenience.</p>
+<p>Dacono also has rental homes and small businesses. For landlords, we rekey between tenants and replace mailbox keys. For businesses, we install high-security locks, gate locks and keypad entry.</p>
+<p>If you lock your keys in the car or lose your only key, call us. We cut and program replacement keys on the spot for most vehicles.</p>
+<p>Above all, we keep it simple: a clear price on the phone, an honest arrival time and work done properly the first time.</p>`,
+    postcodes: ["80514"],
+    responseTime: "30–45 minutes",
+    lat: 40.0847,
+    lng: -104.9392,
+    faqs: [
+      { question: "Do you rekey rental homes in Dacono?", answer: "Yes. We rekey rental homes between tenants, so old keys stop working and new tenants get fresh keys." },
+    ],
+    description: "Locksmith in Dacono, CO for lock repair, new home rekeying, landlord services, business locks and car keys. 24/7 mobile help from Lock and Key Solutions.",
+  }),
+
+  // ─────────────────────────── West & south metro ───────────────────────────
+  loc({
+    slug: "golden",
+    title: "Golden",
+    excerpt: "Locksmith service in Golden for historic homes, student rentals, downtown businesses and drivers.",
+    content: `<p>Golden sits at the foot of the mountains, with a historic downtown, the Colorado School of Mines and neighborhoods that range from century-old homes to new developments. It is farther from our Thornton base than most areas, so we always give you an honest arrival time when you call.</p>
+<p>Many older Golden homes still have their original doors and hardware. We repair and rekey vintage locks where possible, and we fit matching replacements when they are worn out. We also add stronger deadbolts and door reinforcement without spoiling the look of the home.</p>
+<p>Golden has plenty of student and rental housing. As a result, landlords often ask us to rekey between tenants at the end of the school year. We also replace mailbox locks and secure shared entry doors.</p>
+<p>Shops and restaurants along Washington Avenue call us for storefront locks, keypads for staff and door closer repairs. And if you lock your keys in the car after a hike or a day out, our mobile van will come to you.</p>`,
+    postcodes: ["80401", "80403"],
+    landmarks: ["Washington Avenue", "the Colorado School of Mines"],
+    responseTime: "40–55 minutes",
+    lat: 39.7555,
+    lng: -105.2211,
+    faqs: [
+      { question: "Can you rekey student rentals between tenants?", answer: "Yes. We rekey rental homes and apartments quickly, which is especially useful at the end of each school year." },
+    ],
+    description: "Golden, CO locksmith for historic home locks, student rental rekeying, Washington Avenue business locks and car keys. Lock and Key Solutions.",
+  }),
+  loc({
+    slug: "littleton",
+    title: "Littleton",
+    excerpt: "Locksmith help in Littleton for homes, historic Main Street businesses and drivers.",
+    content: `<p>Littleton is a well-established suburb south of Denver, with a charming historic Main Street and many family neighborhoods. It is a longer drive from our Thornton location, so we always confirm an honest arrival time before we set off.</p>
+<p>Littleton homeowners call us for rekeying after a move, deadbolt upgrades and smart lock installation. Many homes here have sliding patio doors and basement windows, which are common entry points for burglars. We add secondary locks and anti-lift protection to close those gaps.</p>
+<p>Independent shops and restaurants on Main Street rely on us for storefront lock repairs, keypads for staff and door closers. Offices and clinics nearby call us for master key systems and access control.</p>
+<p>For drivers, we offer car lockout help, spare keys and key fob programming wherever your vehicle is parked in Littleton.</p>
+<p>For planned work, such as rekeying a whole house, you can also book a time online that suits your schedule.</p>`,
+    postcodes: ["80120", "80121", "80122", "80123", "80127", "80128"],
+    landmarks: ["historic Main Street Littleton"],
+    responseTime: "40–55 minutes",
+    lat: 39.6133,
+    lng: -105.0166,
+    faqs: [
+      { question: "Is Littleton too far for an emergency lockout?", answer: "We do cover Littleton, but it is farther from our Thornton base. We will always tell you our honest arrival time, so you can decide what works best." },
+    ],
+    description: "Littleton, CO locksmith for home rekeying, patio door locks, smart locks, Main Street business locks and car keys. Book Lock and Key Solutions.",
+  }),
+  loc({
+    slug: "centennial",
+    title: "Centennial",
+    excerpt: "Locksmith service in Centennial for homes, offices and vehicles across the south metro.",
+    content: `<p>Centennial covers a large part of the south Denver metro, with family neighborhoods, busy office parks and shopping centers. Because it is one of the farthest areas from our Thornton base, we always give you a realistic arrival time when you call.</p>
+<p>Centennial is home to many offices and business parks. We help these businesses with master key systems, keypad and access control installation, panic bars and door closers. We can schedule larger projects outside business hours to avoid disruption.</p>
+<p>For homeowners, we rekey locks after a move, upgrade to stronger deadbolts and install smart locks. We also secure garage entry doors and sliding doors, which are often the weakest points in a home.</p>
+<p>Drivers call us for car lockouts and replacement keys. We bring the cutting and programming equipment to you, so you do not need a tow.</p>
+<p>For non-urgent jobs in Centennial, booking online is often the easiest option. Pick a day and time, and we will confirm your appointment.</p>`,
+    postcodes: ["80015", "80016", "80111", "80112", "80121", "80122"],
+    landmarks: ["Centennial Airport", "The Streets at SouthGlenn"],
+    responseTime: "45–60 minutes",
+    lat: 39.5807,
+    lng: -104.8772,
+    faqs: [
+      { question: "Do you install access control in Centennial office parks?", answer: "Yes. We install keypad and access control systems for offices and business parks, and we can work around your opening hours." },
+    ],
+    description: "Locksmith in Centennial, CO for office access control, master keys, home rekeying, smart locks and car keys. Book Lock and Key Solutions online.",
+  }),
+
+  // ─────────────────────────── Denver neighborhoods ───────────────────────────
+  loc({
+    slug: "highland-denver",
+    title: "Highland",
+    region: "Denver",
+    parent: "denver",
+    excerpt: "Locksmith service in Denver's Highland neighborhood — historic homes, new townhomes, restaurants and shops.",
+    content: `<p>Highland, including Lower Highland (LoHi), is one of Denver's most popular neighborhoods. It mixes Victorian homes and bungalows with modern townhomes, plus busy restaurants and boutiques. Our locksmiths help residents and businesses across the whole neighborhood.</p>
+<p>In historic Highland homes, we repair and rekey older locks, including mortise locks, and replace hardware that is beyond repair. In new townhomes, rekeying after a move and installing smart locks are our most common jobs. Many townhomes also have garage entry doors that deserve a proper deadbolt.</p>
+<p>Highland's restaurants, bars and shops rely on us for storefront locks, keypad entry for staff and door closer repairs. Because many of these businesses open late, we can work early in the day.</p>
+<p>Parking in Highland can be tight, and lockouts happen. If you lock your keys in the car while out for dinner, call us and we will come to you.</p>`,
+    postcodes: ["80211"],
+    neighborhoods: ["Lower Highland (LoHi)", "Highland Square"],
+    responseTime: "20–35 minutes",
+    lat: 39.7616,
+    lng: -105.0118,
+    faqs: [
+      { question: "Can you work on old mortise locks in Highland homes?", answer: "Yes. We repair and rekey many older mortise locks, and we can fit matching replacements when needed." },
+    ],
+    description: "Locksmith in Highland, Denver for historic home locks, townhome rekeying, smart locks, restaurant and shop locks and car lockouts. Open 24/7.",
+  }),
+  loc({
+    slug: "sunnyside-denver",
+    title: "Sunnyside",
+    region: "Denver",
+    parent: "denver",
+    excerpt: "Locksmith help in Sunnyside, north Denver — one of the closest Denver neighborhoods to our Thornton base.",
+    content: `<p>Sunnyside sits in north Denver, just off I-70 and I-25. It is one of the closest Denver neighborhoods to our Thornton location, so we can usually reach you quickly.</p>
+<p>The neighborhood is full of classic bungalows and older homes, alongside newer infill townhomes. In older homes, we often replace worn deadbolts, fix doors that no longer latch and reinforce weak door frames. In newer homes, we rekey after a move and install smart locks.</p>
+<p>We also help landlords who rent homes and duplexes in Sunnyside. For example, we rekey between tenants, replace mailbox locks and secure side gates and detached garages.</p>
+<p>Small businesses along the main corridors call us for lock repairs, keypad entry and rekeying when staff change. And of course, we help drivers with car lockouts and replacement keys right at the curb.</p>
+<p>Because we are so close, Sunnyside customers often get one of our fastest response times in Denver.</p>`,
+    postcodes: ["80211", "80221"],
+    responseTime: "15–30 minutes",
+    lat: 39.7766,
+    lng: -105.0123,
+    faqs: [
+      { question: "How fast can you reach Sunnyside?", answer: "Sunnyside is one of the closest Denver neighborhoods to our Thornton location, so we can often arrive quickly. We give you an honest time when you call." },
+    ],
+    description: "Fast locksmith in Sunnyside, north Denver for lockouts, rekeying, deadbolt upgrades, landlord services and car keys. Minutes from Thornton.",
+  }),
+  loc({
+    slug: "lodo-denver",
+    title: "LoDo",
+    region: "Denver",
+    parent: "denver",
+    excerpt: "Locksmith service in Lower Downtown Denver for lofts, offices, restaurants and drivers.",
+    content: `<p>Lower Downtown, or LoDo, is the heart of Denver's nightlife and business scene. Historic warehouses have become lofts, offices, restaurants and bars, and each brings its own security needs.</p>
+<p>Loft and condo residents call us for lockouts, rekeying and smart lock installation. Many older buildings have heavy doors and unusual hardware, so we arrive prepared with a wide range of parts.</p>
+<p>For LoDo businesses, we install keypad and access control systems, design master key systems and repair panic bars and door closers. Restaurants and bars often need help after hours, so we answer the phone 24/7.</p>
+<p>LoDo is busy on game days near Coors Field and around Union Station. If you lock your keys in the car while you are downtown, tell us where you parked and we will come to you.</p>
+<p>For larger commercial projects, we are happy to visit, walk through your space and give you a clear written quote.</p>`,
+    postcodes: ["80202"],
+    landmarks: ["Union Station", "Coors Field", "Larimer Square"],
+    responseTime: "20–40 minutes",
+    lat: 39.7527,
+    lng: -104.9997,
+    faqs: [
+      { question: "Do you help LoDo restaurants and bars after hours?", answer: "Yes. We answer 24/7, so we can help with broken locks or lockouts after closing time." },
+    ],
+    description: "LoDo Denver locksmith for loft and condo lockouts, office access control, restaurant and bar locks and downtown car lockouts. Open 24/7.",
+  }),
+  loc({
+    slug: "five-points-denver",
+    title: "Five Points",
+    region: "Denver",
+    parent: "denver",
+    excerpt: "Locksmith help in Five Points for historic homes, new apartments, businesses and drivers.",
+    content: `<p>Five Points is one of Denver's oldest and most historic neighborhoods, with Victorian homes, classic row houses and many new apartments and condos. Our locksmiths help residents, landlords and businesses throughout the area.</p>
+<p>In historic homes, we repair older locks and fit stronger deadbolts that suit the style of the door. Furthermore, we reinforce frames and strike plates, which makes a big difference against kick-in burglaries.</p>
+<p>Apartment and condo residents call us for lockouts, lost keys and mailbox locks. Property managers rely on us to rekey units between tenants and maintain shared entry doors.</p>
+<p>The businesses along Welton Street and nearby corridors call us for storefront locks, keypad entry and door closers. We also help drivers with car lockouts and replacement keys wherever they are parked.</p>
+<p>Whatever you need, you get a clear price on the phone and a technician who treats your property with respect.</p>`,
+    postcodes: ["80205"],
+    landmarks: ["Welton Street"],
+    responseTime: "20–35 minutes",
+    lat: 39.7555,
+    lng: -104.9786,
+    faqs: [
+      { question: "Can you add stronger deadbolts to historic doors?", answer: "Yes. We fit strong deadbolts and reinforce the frame while choosing hardware that suits the style of older doors." },
+    ],
+    description: "Locksmith in Five Points, Denver for historic home security, apartment lockouts, property manager rekeying, Welton Street businesses and car keys.",
+  }),
+  loc({
+    slug: "capitol-hill-denver",
+    title: "Capitol Hill",
+    region: "Denver",
+    parent: "denver",
+    excerpt: "Locksmith service in Capitol Hill for apartments, historic homes, businesses and drivers.",
+    content: `<p>Capitol Hill is one of Denver's busiest and most densely populated neighborhoods. Historic mansions, converted apartment buildings and modern condos sit side by side near the Colorado State Capitol.</p>
+<p>Because so many people rent here, apartment lockouts and lost keys are common calls. We help tenants get back inside quickly, and we help landlords rekey units and replace mailbox locks between tenants.</p>
+<p>Older buildings often have heavy doors, worn hardware and shared entrances that no longer close properly. Therefore, we repair and replace entry door locks, adjust door closers and install keypad entry for residents.</p>
+<p>Local restaurants, shops and offices rely on us for storefront locks, rekeying when staff change and access control. Drivers call us for car lockouts and replacement keys, even when parking is tight.</p>
+<p>We answer calls 24 hours a day, so help is available whenever you need it.</p>`,
+    postcodes: ["80203", "80218"],
+    landmarks: ["the Colorado State Capitol", "Cheesman Park"],
+    responseTime: "25–40 minutes",
+    lat: 39.7312,
+    lng: -104.9797,
+    faqs: [
+      { question: "Can you fix a building entry door that will not close?", answer: "Yes. We repair and adjust door closers, latches and locks on shared entry doors, so the building stays secure." },
+    ],
+    description: "Capitol Hill Denver locksmith for apartment lockouts, landlord rekeying, building entry doors, door closers and car keys. Open 24/7.",
+  }),
+  loc({
+    slug: "cherry-creek-denver",
+    title: "Cherry Creek",
+    region: "Denver",
+    parent: "denver",
+    excerpt: "Locksmith service in Cherry Creek for homes, condos, boutiques, offices and drivers.",
+    content: `<p>Cherry Creek is one of Denver's most upscale neighborhoods, with luxury homes, condos, boutiques, galleries and offices around the Cherry Creek Shopping Center. Security matters here, and our locksmiths bring the right tools and hardware for the job.</p>
+<p>For homeowners and condo owners, we install high-security deadbolts, smart locks and keypad entry. We also rekey after a move or after a renovation, so contractors' keys no longer work.</p>
+<p>Boutiques, salons and offices rely on us for storefront locks, restricted key systems that cannot be copied, access control and safe lock service. We can schedule work outside opening hours, so your customers never notice.</p>
+<p>Shoppers and diners sometimes lock their keys in the car. If that happens to you, tell us where you parked and we will come to you for fast, damage-free entry.</p>
+<p>For planned upgrades, we are happy to visit, discuss your options and provide a clear quote.</p>`,
+    postcodes: ["80206", "80209"],
+    landmarks: ["Cherry Creek Shopping Center"],
+    responseTime: "30–45 minutes",
+    lat: 39.7167,
+    lng: -104.9536,
+    faqs: [
+      { question: "Do you install high-security locks?", answer: "Yes. We install high-security cylinders and restricted key systems that resist picking and prevent unauthorized key copying." },
+    ],
+    description: "Cherry Creek Denver locksmith for high-security locks, smart locks, condo rekeying, boutique and office security and car lockouts. Open 24/7.",
+  }),
+  loc({
+    slug: "central-park-denver",
+    title: "Central Park",
+    region: "Denver",
+    parent: "denver",
+    excerpt: "Locksmith help in Denver's Central Park neighborhood for modern homes, townhomes and businesses.",
+    content: `<p>Central Park, in northeast Denver, is a large master-planned neighborhood with modern single-family homes, townhomes, apartments, parks and shopping. It is a short drive from our Thornton location along I-270 and I-70.</p>
+<p>Most homes here are relatively new. As a result, our most common jobs are rekeying after a move, installing smart locks and keypad deadbolts, and upgrading builder-grade locks to stronger models. We also secure garage entry doors and sliding patio doors.</p>
+<p>Families with busy schedules love keypad locks, because nobody gets locked out after school or sports. We install and set them up, and we show you how to manage codes.</p>
+<p>Shops, restaurants and offices in the area call us for storefront locks, rekeying and access control. Drivers call us for car lockouts and replacement keys at home, at the shops or at the park.</p>
+<p>Whatever you need, you get a clear price and an honest arrival time before we set off.</p>`,
+    postcodes: ["80238"],
+    landmarks: ["Central Park", "Northfield"],
+    responseTime: "20–35 minutes",
+    lat: 39.7605,
+    lng: -104.8874,
+    faqs: [
+      { question: "Should I upgrade the builder locks in my Central Park home?", answer: "Often, yes. Builder-grade locks are usually basic. We can rekey them, or upgrade to stronger deadbolts or smart locks." },
+    ],
+    description: "Locksmith in Central Park, Denver for new home rekeying, smart and keypad locks, garage door security, business locks and car keys. Open 24/7.",
   }),
 ];
