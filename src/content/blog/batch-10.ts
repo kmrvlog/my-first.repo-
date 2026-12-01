@@ -251,7 +251,7 @@ export const batch10: BlogArticle[] = [
 <p>If your landlord ignores a broken lock, check your lease and local tenant rules. The State of Colorado shares tenant resources at <a href="https://www.colorado.gov" target="_blank" rel="noopener">colorado.gov</a>.</p>
 
 <h2>What to Do If You Lose Your Key</h2>
-<p>If you lose your apartment key, tell your landlord right away. If the key could be linked to your address, ask for the lock to be rekeyed. This protects you and future tenants. Your lease may explain who pays for rekeying after a lost key.</p>
+<p>If you lose your apartment key, tell your landlord right away, even if you think it will turn up later. If the key could be linked to your address, ask for the lock to be rekeyed. This protects you and future tenants. Your lease may explain who pays for rekeying after a lost key.</p>
 
 <h2>Lockouts in Apartments</h2>
 <p>If you are locked out, call your property manager first if it is during office hours. Many have spare keys. After hours, you may need a locksmith. Have ID or proof of residence ready, because a responsible locksmith will ask for it before opening the door.</p>
