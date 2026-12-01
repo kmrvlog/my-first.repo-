@@ -12,6 +12,7 @@ import { batch10 } from "./batch-10";
 import { batch11 } from "./batch-11";
 import { batch12 } from "./batch-12";
 import { batch13 } from "./batch-13";
+import { batch14 } from "./batch-14";
 
 /** Order matters: articles are published in this order (see src/config/blog.ts). */
-export const articles: BlogArticle[] = [...batch01, ...batch02, ...batch03, ...batch04, ...batch05, ...batch06, ...batch07, ...batch08, ...batch09, ...batch10, ...batch11, ...batch12, ...batch13];
+export const articles: BlogArticle[] = [...batch01, ...batch02, ...batch03, ...batch04, ...batch05, ...batch06, ...batch07, ...batch08, ...batch09, ...batch10, ...batch11, ...batch12, ...batch13, ...batch14];
