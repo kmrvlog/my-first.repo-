@@ -5,9 +5,6 @@
  * Your NAP (Name, Address, Phone) must match your Google Business
  * Profile EXACTLY (same spelling, same phone format).
  * Consistent NAP across the web is one of the strongest local SEO signals.
- *
- * ⚠️  The phone number below is a PLACEHOLDER (555 numbers are not real).
- *     Replace `phone` and `phoneE164` with your real number before launch.
  */
 
 export const siteConfig = {
@@ -23,8 +20,8 @@ export const siteConfig = {
   // Default <title> for the home page and the brand used in every page title
   homeTitle: "Denver Locksmith Expert | Lock and Key Solutions",
 
-  phone: "(720) 555-0123", // ⚠️ PLACEHOLDER – shown on the site
-  phoneE164: "+17205550123", // ⚠️ PLACEHOLDER – used in tel: links and schema
+  phone: "(303) 586-1503", // shown on the site
+  phoneE164: "+13035861503", // used in tel: links and schema
   email: "mdrakibahmed515@gmail.com",
 
   /** Booking + contact form leads are emailed here (keep it lowercase). */
@@ -33,18 +30,18 @@ export const siteConfig = {
   address: {
     // Leave `street` empty if you are a mobile / service-area business with no
     // storefront (Google requires service-area businesses to hide the address).
-    street: "",
+    street: "9091 Washington St",
     city: "Thornton",
     region: "CO",
     postalCode: "80229",
     country: "US",
   },
-  geo: { lat: 39.868, lng: -104.9719 }, // Thornton, CO
+  geo: { lat: 39.8576, lng: -104.9779 }, // 9091 Washington St, Thornton (approx. – fine-tune from Google Maps if needed)
 
   /** The main city you target in titles and headings. */
   primaryMarket: "Denver",
 
-  mapEmbedUrl: "https://www.google.com/maps?q=Thornton,+CO&z=11&output=embed",
+  mapEmbedUrl: "https://www.google.com/maps?q=9091+Washington+St,+Thornton,+CO+80229&z=13&output=embed",
   // Paste your Google Business Profile link here once it is live (used in schema + footer).
   googleBusinessUrl: "",
 
