@@ -284,7 +284,7 @@ export const batch12: BlogArticle[] = [
 <p>Smart locks and keypads are increasingly popular, but they rely on exactly the same frame as any other lock. If you install a smart lock, use the opportunity to fit a heavy-duty strike plate and long screws at the same time. In addition, check the alignment, because smart locks struggle when the bolt rubs. As a result, you get both convenience and strength.</p>
 
 <h2>Cost of Door Reinforcement</h2>
-<p>Long screws cost very little. Heavy-duty strike plates are affordable too. Reinforcement kits cost more but are still far cheaper than replacing a door or dealing with a burglary. Professional installation adds labor, but many locksmiths can reinforce several doors in a single visit.</p>
+<p>Long screws cost very little, often just a few dollars for a whole door. Heavy-duty strike plates are affordable too. Reinforcement kits cost more but are still far cheaper than replacing a door or dealing with a burglary. Professional installation adds labor, but many locksmiths can reinforce several doors in a single visit.</p>
 
 <h2>Get Door Reinforcement in Denver and Thornton</h2>
 <p>Lock and Key Solutions provides door reinforcement for homes across <a href="/locations/thornton">Thornton</a>, <a href="/locations/denver">Denver</a> and nearby suburbs. We install heavy-duty strike plates, reinforcement kits and strong deadbolts, and we repair frames after break-ins. Learn more about our <a href="/services/residential-locksmith-denver">residential locksmith services</a>, or <a href="/booking">book online</a>.</p>
