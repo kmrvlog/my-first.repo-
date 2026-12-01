@@ -125,7 +125,7 @@ export const batch13: BlogArticle[] = [
 <p>Also, reset garage door codes and reprogram remotes. If the unit has a keypad or smart lock, delete old codes and users.</p>
 
 <h2>How Long Does It Take?</h2>
-<p>Rekeying is fast. A locksmith can typically rekey a lock in a few minutes. A whole unit is often finished in under an hour, including cutting new keys. Therefore, rekeying fits easily into a normal turnover schedule.</p>
+<p>Rekeying is fast and rarely delays a new tenancy. A locksmith can typically rekey a lock in a few minutes. A whole unit is often finished in under an hour, including cutting new keys. Therefore, rekeying fits easily into a normal turnover schedule.</p>
 
 <h2>Rekey Rental Property With a Master Key System</h2>
 <p>Landlords with several units often use a master key system. Each tenant's key opens only their unit, while the landlord's master key opens every unit. When a tenant moves out, the locksmith rekeys that unit's lock to a new key, while the master key continues to work.</p>
@@ -244,7 +244,7 @@ export const batch13: BlogArticle[] = [
 <p>When you travel, an extra lock on the garage door adds protection. Slide locks, padlocks on the track or garage door clamps stop the door from being lifted. Remember to remove or unlock them before using the opener, so you do not damage the motor.</p>
 
 <h2>Lighting and Cameras</h2>
-<p>Motion-activated lights above the garage and along the driveway deter intruders. A camera covering the garage door and driveway records activity and can send alerts to your phone. Many video doorbells and floodlight cameras work well for this.</p>
+<p>Motion-activated lights above the garage and along the driveway deter intruders, especially at night. A camera covering the garage door and driveway records activity and can send alerts to your phone. Many video doorbells and floodlight cameras work well for this.</p>
 
 <h2>Garage Door Security for Detached Garages</h2>
 <p>Detached garages are often even more vulnerable because they are out of sight. Use strong padlocks or deadbolts on every door, add lighting and consider an alarm or camera. Avoid storing ladders outside, because they can help someone reach windows.</p>
