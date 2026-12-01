@@ -47,7 +47,7 @@ export const batch14: BlogArticle[] = [
 
 <h2>High Security Locks for Homes</h2>
 <p>For most homes, a quality Grade 1 or Grade 2 deadbolt with a reinforced strike plate provides strong protection. However, some homeowners want more. For example, if you work from home with sensitive documents, keep valuable items or have experienced a break-in, a high security deadbolt on the main doors adds peace of mind.</p>
-<p>Restricted keys are also useful if you have cleaners, caregivers or contractors who need access. You control exactly how many keys exist.</p>
+<p>Restricted keys are also useful if you have cleaners, caregivers or contractors who need access. You control exactly how many keys exist, and nobody can quietly make an extra copy.</p>
 
 <h2>High Security Locks for Businesses</h2>
 <p>Businesses benefit the most. Commercial doors often face greater risk, and the cost of a break-in can be high. High security cylinders fit many commercial locks, including mortise locks, rim cylinders on panic bars and storefront deadlocks. Therefore, you can often upgrade without replacing all your hardware.</p>
@@ -140,7 +140,7 @@ export const batch14: BlogArticle[] = [
 <p>If you rent, tell your landlord about the lost house keys as soon as possible. Your lease may explain who pays for rekeying, and your landlord may prefer to use their own locksmith. Acting quickly also protects the next tenants. If the keys included work keys, tell your employer, because they may need to rekey office locks. In addition, if you think the keys were stolen rather than lost, report it to the police.</p>
 
 <h2>Lost House Keys With an Address Tag</h2>
-<p>Never put your address on your key ring. It might seem helpful if the keys are lost, but it gives a stranger everything they need. Instead, use a key return service tag with a code, or simply include a phone number without an address. Better still, attach a Bluetooth tracker.</p>
+<p>Never put your address on your key ring, however tempting it seems when you buy a new tag. It might seem helpful if the keys are lost, but it gives a stranger everything they need. Instead, use a key return service tag with a code, or simply include a phone number without an address. Better still, attach a Bluetooth tracker.</p>
 
 <h2>Consider a Keypad or Smart Lock</h2>
 <p>Losing keys is a good reminder of how convenient keyless entry can be. A keypad or smart lock on your main door lets you get inside with a code. If you lose your keys in future, you can still get in, and you can change codes instantly if someone learns yours.</p>
@@ -228,7 +228,7 @@ export const batch14: BlogArticle[] = [
 <p>If none of the doors respond to the remote, start with the key fob battery. A weak battery is the most common cause. If a new battery does not help, the fob may need reprogramming, or there may be an electrical issue such as a blown fuse. A locksmith can test the fob and the car to find the cause.</p>
 
 <h2>Door Will Not Open</h2>
-<p>A door that will not open from the outside or inside often has a broken handle cable or rod, or a jammed latch. Sometimes the child safety lock on a rear door is simply engaged. Check that first. If the problem continues, the door panel may need to be removed to repair the mechanism.</p>
+<p>A door that will not open from the outside or inside often has a broken handle cable or rod, or a jammed latch. This problem is common on doors that are slammed often or used heavily every day. Sometimes the child safety lock on a rear door is simply engaged. Check that first. If the problem continues, the door panel may need to be removed to repair the mechanism.</p>
 
 <h2>Frozen Car Door Locks</h2>
 <p>Colorado winters freeze car locks and door seals regularly. If the key will not turn, use a lock de-icer or warm the key gently. Do not pour hot water on the lock, because it refreezes and can make the problem worse. If the door is unlocked but will not open, the rubber seal may be frozen. Push firmly on the door to crack the ice, then try again.</p>
