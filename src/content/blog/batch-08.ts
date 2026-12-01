@@ -48,7 +48,7 @@ export const batch08: BlogArticle[] = [
 
 <h2>Getting a New Key Made</h2>
 <p>Once the broken piece is out, you need a replacement. Do not copy the broken key, because its worn cuts will produce another weak key. Instead, a locksmith can cut a new key from the lock itself or from a key code. As a result, the new key fits better than the old one ever did.</p>
-<p>If the key broke because it was worn, replace your other copies too. They are probably just as tired.</p>
+<p>If the key broke because it was worn, replace your other copies too. They are probably just as tired, and replacing them now prevents a second emergency.</p>
 
 <h2>When a Key Broke in Lock on Your Car</h2>
 <p>Car keys break in door locks and ignitions. A broken car key is more complicated, because many modern keys contain a transponder chip. Even after the blade is removed, the new key must have a working chip to start the engine.</p>
