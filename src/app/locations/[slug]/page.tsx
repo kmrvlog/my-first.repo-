@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!location) return {};
   const place = location.region ? `${location.title}, ${location.region}` : location.title;
   return buildMetadata({
-    title: `Locksmith in ${place} | 24/7 Emergency Lockouts`,
+    title: `Locksmith ${location.title} ${location.region ?? ""} | 24/7 Service`.replace(/\s+/g, " "),
     description: `Need a locksmith in ${place}? ${siteConfig.name} offers fast lockout help, lock changes & car keys${location.responseTime ? ` — typical response ${location.responseTime}` : ""}. Call ${siteConfig.phone}.`,
     path: `/locations/${location.slug}`,
     seo: location.seo,
@@ -34,7 +34,24 @@ export default async function LocationPage({ params }: Props) {
   const [location, services, locations] = await Promise.all([getLocation(slug), getServices(), getLocations()]);
   if (!location) notFound();
   const place = location.region ? `${location.title}, ${location.region}` : location.title;
-  const nearby = locations.filter((l) => l.slug !== location.slug);
+  // Straight-line distance from the business address (miles)
+  const miles =
+    location.lat && location.lng
+      ? Math.round(
+          3959 *
+            2 *
+            Math.asin(
+              Math.sqrt(
+                Math.sin(((location.lat - siteConfig.geo.lat) * Math.PI) / 360) ** 2 +
+                  Math.cos((siteConfig.geo.lat * Math.PI) / 180) * Math.cos((location.lat * Math.PI) / 180) * Math.sin(((location.lng - siteConfig.geo.lng) * Math.PI) / 360) ** 2,
+              ),
+            ),
+        )
+      : null;
+  // Six closest areas by straight-line distance (falls back to list order without coordinates)
+  const dist = (l: typeof location) =>
+    location.lat && location.lng && l.lat && l.lng ? Math.hypot(l.lat - location.lat, (l.lng - location.lng) * Math.cos((location.lat * Math.PI) / 180)) : 99;
+  const nearby = locations.filter((l) => l.slug !== location.slug).sort((a, b) => dist(a) - dist(b)).slice(0, 6);
 
   return (
     <>
@@ -48,6 +65,9 @@ export default async function LocationPage({ params }: Props) {
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <PhoneLink className="btn-primary text-lg" label={`Call ${siteConfig.phone}`} />
           {location.responseTime && <span className="text-sm font-medium text-slate-700">⏱ Typical response in {location.title}: {location.responseTime}</span>}
+          {miles !== null && miles >= 2 && (
+            <span className="text-sm font-medium text-slate-700">📍 About {miles} miles from our {siteConfig.address.city} location</span>
+          )}
         </div>
       </section>
 

@@ -41,9 +41,12 @@ export async function Footer() {
         <div>
           <p className="font-semibold text-white">Areas We Serve</p>
           <ul className="mt-3 space-y-2 text-sm">
-            {locations.map((l) => (
+            {locations.slice(0, 10).map((l) => (
               <li key={l.slug}><Link href={`/locations/${l.slug}`} className="hover:text-white">Locksmith {l.title}</Link></li>
             ))}
+            {locations.length > 10 && (
+              <li><Link href="/locations" className="font-semibold text-white hover:underline">All {locations.length} areas →</Link></li>
+            )}
           </ul>
         </div>
 
