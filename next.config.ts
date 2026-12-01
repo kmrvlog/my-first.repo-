@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
+import { normalizeUrl } from "./src/lib/url";
 
 // Allow next/image to optimise media served from your WordPress install.
-const wpUrl = process.env.WORDPRESS_URL ? new URL(process.env.WORDPRESS_URL) : null;
+// normalizeUrl() accepts values with or without "https://", so a bare domain
+// in the hosting panel can no longer crash the build.
+const wpUrlString = normalizeUrl(process.env.WORDPRESS_URL);
+const wpUrl = wpUrlString ? new URL(wpUrlString) : null;
 
 const nextConfig: NextConfig = {
   images: {

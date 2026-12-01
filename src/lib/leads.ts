@@ -1,6 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { siteConfig } from "@/config/site";
+import { normalizeUrl } from "./url";
 
 export type Lead = {
   source: "booking" | "contact";
@@ -95,7 +96,7 @@ export async function deliverLead(lead: Lead): Promise<boolean> {
     }
   }
 
-  const wp = process.env.WORDPRESS_URL?.replace(/\/$/, "");
+  const wp = normalizeUrl(process.env.WORDPRESS_URL);
   if (wp) {
     try {
       const res = await fetch(`${wp}/wp-json/locksmith/v1/lead`, {

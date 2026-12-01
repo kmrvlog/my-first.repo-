@@ -1,3 +1,5 @@
+import { normalizeUrl } from "@/lib/url";
+
 /**
  * ─────────────────────────────────────────────────────────────
  *  BUSINESS DETAILS — EDIT THIS FILE FIRST
@@ -13,7 +15,8 @@ export const siteConfig = {
   tagline: "Denver Locksmith Expert — Open 24/7",
   description:
     "Lock and Key Solutions is a 24/7 Denver locksmith based in Thornton, CO. Lockouts, lock changes, rekeying, commercial locks and car keys across the Denver metro.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  // Accepts "lockandkeysolution24.com" or "https://lockandkeysolution24.com"
+  url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000",
   locale: "en_US",
   language: "en",
 

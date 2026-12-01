@@ -1,6 +1,7 @@
 import "server-only";
 import { fallbackLocations, fallbackServices } from "@/config/fallback-content";
 import type { FAQ, Location, Page, Post, SeoData, Service } from "./types";
+import { normalizeUrl } from "./url";
 
 /**
  * Headless WordPress data layer (WP REST API — no extra plugins required).
@@ -14,7 +15,7 @@ import type { FAQ, Location, Page, Post, SeoData, Service } from "./types";
  * instantly via /api/revalidate when content is saved.
  */
 
-const WP_URL = process.env.WORDPRESS_URL?.replace(/\/$/, "");
+const WP_URL = normalizeUrl(process.env.WORDPRESS_URL);
 const REVALIDATE = Number(process.env.WORDPRESS_REVALIDATE_SECONDS || 3600);
 
 export const isWordPressConfigured = Boolean(WP_URL);
@@ -46,23 +47,49 @@ type WPItem = {
   };
 };
 
+/**
+ * When WordPress is unreachable (wrong WORDPRESS_URL, CMS down, no REST API),
+ * skip further requests for a short cool-down instead of retrying on every page.
+ * This keeps builds fast and stops them hanging; the built-in content is used meanwhile.
+ */
+const COOL_DOWN_MS = 60_000;
+let wpUnavailableUntil = 0;
+let warned = false;
+
+function markUnavailable(reason: string) {
+  wpUnavailableUntil = Date.now() + COOL_DOWN_MS;
+  if (!warned) {
+    warned = true;
+    console.warn(
+      `[wordpress] ${WP_URL} is not responding as a WordPress REST API (${reason}). ` +
+        "Using built-in content. Check WORDPRESS_URL points at your WordPress install (e.g. https://cms.yourdomain.com).",
+    );
+  }
+}
+
 async function wpFetch<T>(path: string, tags: string[]): Promise<{ data: T; totalPages: number } | null> {
-  if (!WP_URL) return null;
+  if (!WP_URL || Date.now() < wpUnavailableUntil) return null;
   try {
     const res = await fetch(`${WP_URL}/wp-json${path}`, {
       next: { revalidate: REVALIDATE, tags: ["wordpress", ...tags] },
       headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
-      console.error(`[wordpress] ${res.status} ${res.statusText} for ${path}`);
+      markUnavailable(`HTTP ${res.status} for ${path}`);
       return null;
     }
+    if (!(res.headers.get("content-type") || "").includes("json")) {
+      markUnavailable(`non-JSON response for ${path}`);
+      return null;
+    }
+    warned = false;
     return {
       data: (await res.json()) as T,
       totalPages: Number(res.headers.get("X-WP-TotalPages") || 1),
     };
   } catch (err) {
-    console.error(`[wordpress] request failed for ${path}:`, err);
+    markUnavailable(err instanceof Error ? (err.cause instanceof Error ? err.cause.message : err.message) : String(err));
     return null;
   }
 }
