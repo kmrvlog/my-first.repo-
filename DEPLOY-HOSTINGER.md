@@ -49,7 +49,7 @@ Every push to `main` on GitHub triggers an automatic redeploy.
 Log in at `https://cms.yourdomain.com/wp-admin`:
 - **Services → Add New**: title, content, excerpt, featured image, plus the "Local SEO Details" box (price, icon, FAQs).
 - **Locations → Add New**: one per town. Write unique text for each, plus ZIP codes, neighborhoods and response time.
-- **Posts**: blog articles. **Pages**: About, Privacy Policy, etc.
+- **Pages**: About, Privacy Policy, etc.
 
 Click **Publish** and the live site updates within seconds. No code or GitHub needed.
 

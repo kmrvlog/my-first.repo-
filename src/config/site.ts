@@ -77,7 +77,6 @@ export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/locations", label: "Areas We Serve" },
   { href: "/booking", label: "Book Online" },
-  { href: "/blog", label: "Tips" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

@@ -4,7 +4,7 @@ WordPress is where you edit content. This Next.js app is the fast, SEO-optimised
 
 ```
 WordPress (cms.example.com)  ──REST API──▶  Next.js (www.example.com)
-   Services / Locations / Posts / Pages        static pages + instant revalidation
+   Services / Locations / Pages               static pages + instant revalidation
    Leads inbox  ◀──── contact form ─────────   /contact
    save_post ─────── webhook ──────────────▶   /api/revalidate
 ```
@@ -22,7 +22,6 @@ WordPress (cms.example.com)  ──REST API──▶  Next.js (www.example.com)
    - **Services**: one per service. Fill in title, content, excerpt, featured image and the "Local SEO Details" box (price, icon, FAQs). Use "Order" to sort them.
    - **Locations**: one per town or area you serve. **Write unique copy for each one**, plus ZIP codes, neighborhoods, landmarks, response time and lat/lng.
    - **Pages**: About, Privacy Policy, etc. Each is served at `/<slug>`.
-   - **Posts**: the blog at `/blog`.
 
 The plugin also redirects visitors from the WordPress front end to your Next.js site and marks WordPress pages `noindex`, so Google doesn't see duplicate content.
 

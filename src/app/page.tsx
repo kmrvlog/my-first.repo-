@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { fallbackTestimonials, homeFaqs } from "@/config/fallback-content";
-import { getLocations, getPosts, getServices } from "@/lib/wordpress";
+import { getLocations, getServices } from "@/lib/wordpress";
 import { buildMetadata } from "@/lib/seo";
 import { PhoneLink, PhoneIcon } from "@/components/PhoneLink";
 import { TrustBar } from "@/components/TrustBar";
@@ -43,7 +43,7 @@ const cardCopy: Record<string, { heading: string; text: string }> = {
 };
 
 export default async function HomePage() {
-  const [services, locations, { posts }] = await Promise.all([getServices(), getLocations(), getPosts(1, 3)]);
+  const [services, locations] = await Promise.all([getServices(), getLocations()]);
   const cards = CARD_SLUGS.map((slug) => services.find((s) => s.slug === slug)).filter((s): s is NonNullable<typeof s> => Boolean(s));
   const cardList = cards.length ? cards : services.slice(0, 3);
 
@@ -406,24 +406,6 @@ export default async function HomePage() {
           <div className="container-page">
             <h2 className="section-title">What Our Customers Say</h2>
             <div className="mt-8"><Testimonials items={fallbackTestimonials} /></div>
-          </div>
-        </section>
-      )}
-
-      {posts.length > 0 && (
-        <section className="bg-white py-16">
-          <div className="container-page">
-            <h2 className="section-title">Security Tips from Our Locksmiths</h2>
-            <ul className="mt-8 grid gap-5 md:grid-cols-3">
-              {posts.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/blog/${p.slug}`} className="card block h-full">
-                    <h3 className="font-semibold text-slate-900">{p.title}</h3>
-                    <p className="mt-2 line-clamp-3 text-sm text-slate-600">{p.excerpt}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       )}
